@@ -48,6 +48,46 @@ p, h1, h2, h3 { margin: 0; }
 
 .experience, .map-panel, #map, #map-fade { position: absolute; inset: 0; }
 .map-panel { isolation: isolate; background: var(--map); overflow: hidden; }
+.findings-panel {
+  --findings-rail: clamp(118px, 10vw, 148px);
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(72px, 11vh, 120px) calc(var(--findings-rail) + 2 * var(--gutter)) max(40px, env(safe-area-inset-bottom)) var(--gutter);
+  background: var(--paper);
+}
+.findings { max-width: 62rem; margin-inline: auto; }
+.findings h1 {
+  font: 400 clamp(3.25rem, 7vw, 6.5rem)/.92 Instrument, Georgia, serif;
+  letter-spacing: -.035em;
+}
+.findings-lead {
+  max-width: 46rem;
+  margin-top: clamp(18px, 3vh, 34px);
+  font-size: clamp(1.2rem, 2.1vw, 1.75rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.findings-lead strong { font-weight: 650; }
+.findings-points {
+  display: grid;
+  gap: 18px 32px;
+  margin: clamp(24px, 5vh, 48px) 0 0;
+  padding: 20px 0 0 1.25rem;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.findings-points li { padding-inline-start: .15rem; }
+.findings-points li::marker { color: var(--accent); }
+.findings-points strong { font-weight: 650; }
+@media (min-width: 1040px) {
+  .findings-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .findings-panel { --findings-rail: 46px; }
+}
 #map-fade { z-index: 1; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
 .map-state {
   position: absolute; z-index: 1; inset: 0; display: grid; place-items: center;

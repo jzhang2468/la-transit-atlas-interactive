@@ -36,6 +36,7 @@
     ...tocPrint?.views
   };
   const defaults = ['severe','all','all','all','fri_mid','tiers'];
+  const findingsChapter = chapters.length;
   const col = {
     canvas:'#e2e1e4', ground:'#f1f2f0', parks:'#e2e7de', water:'#e2e1e4',
     highNear:'#e62948', highFar:'#ecc4ca', lowerNear:'#878d90', lowerFar:'#e7e8e8',
@@ -46,8 +47,15 @@
     burdenRamp:['#edeceb','#f0d8da','#e5a9b2','#d86579','#b91f3b'],
     severeRamp:['#e8e7e6','#f1dadd','#e9b5bd','#d87789','#ba3450']
   };
-  const initial = location.hash.match(/^#chapter-([1-6])$/);
-  const state = {chapter:initial ? Number(initial[1])-1 : 0, layer:null, view:null, area:false};
+  function chapterFromHash() {
+    const match=location.hash.match(/^#chapter-([1-9]\d*)$/);
+    const index=match?Number(match[1])-1:-1;
+    return index>=0&&index<=findingsChapter?index:null;
+  }
+  const initial = chapterFromHash();
+  const state = {chapter:initial??0, layer:null, view:null, area:false};
+  const findingsPanel = $('#findings-panel');
+  const skipLink = $('#skip-to-content');
   let map = null;
   let popup = null;
   let markerPreview = null;
@@ -201,19 +209,34 @@
     $$('#chapters [data-chapter]').forEach((b,i) => b.setAttribute('aria-current',i===state.chapter?'step':'false'));
   }
   function goToChapter(i, {changeHash=true}={}) {
-    if (i<0 || i>=chapters.length) return;
+    if (i<0 || i>findingsChapter) return;
+    const fromFindings=state.chapter===findingsChapter;
+    const showFindings=i===findingsChapter;
     const lastView=state.view;
     state.chapter=i;
+    $('#map-panel').hidden=showFindings;
+    findingsPanel.hidden=!showFindings;
+    $('#study-area').hidden=showFindings;
+    $('.map-tools').hidden=showFindings;
+    skipLink.href=showFindings?'#findings-title':'#map';
+    skipLink.textContent=showFindings?'Skip to findings':'Skip to the map';
+    updateNav();
+    if (changeHash) history.replaceState(null,'','#chapter-'+(i+1));
+    if (showFindings) {
+      findingsPanel.scrollTop=0;
+      $('#findings-title').focus({preventScroll:true});
+      return;
+    }
     state.layer=defaults[i];
     state.view=chapters[i].views.includes(lastView)?lastView:i===5?'pair':'city';
     updateLabels();
     refreshOptions();
     showViewControls();
-    updateNav();
     syncButtons();
+    if (fromFindings) map?.resize();
     renderMap();
-    if (state.view!==lastView) positionCamera(state.view);
-    if (changeHash) history.replaceState(null,'','#chapter-'+(i+1));
+    if (fromFindings && !map && !mapLoadFailed) makeMap();
+    else if (fromFindings || state.view!==lastView) positionCamera(state.view,fromFindings);
   }
   function setView(v) {
     if (!viewpoints[v]) return;
@@ -406,8 +429,10 @@
     map.on('load',()=>{
       buildLayers();
       loaded=true;
-      renderMap();
-      positionCamera(state.view,true);
+      if (state.chapter!==findingsChapter) {
+        renderMap();
+        positionCamera(state.view,true);
+      }
       addLabels();
       if (!$('#atlas-cover').hidden) drawCover();
       $('#map-state').hidden=true;
@@ -1139,7 +1164,7 @@
   }
 
   function renderCoverFromMap(onFrame) {
-    if(!loaded||!map) return;
+    if(!loaded||!map||state.chapter===findingsChapter) return;
     const generation=++coverGeneration;
     const takeFrame=()=>{
       const cover=$('#atlas-cover');
@@ -1218,9 +1243,10 @@
       cover.classList.remove('is-opening','is-closing');
       if(target===1) {
         cover.hidden=true;++coverGeneration;coverInert(false);
-        const focus=returnToFoldControl&&$('#fold-map')?$('#fold-map'):$('#story-title');
+        const title=state.chapter===findingsChapter?'#findings-title':'#story-title';
+        const focus=returnToFoldControl&&$('#fold-map')?$('#fold-map'):$(title);
         focus?.focus({preventScroll:true});
-        if(map) map.resize();
+        if(map&&state.chapter!==findingsChapter) map.resize();
       } else $('#cover-open').focus({preventScroll:true});
     }
     if(reduced) tick(performance.now());else coverFrame=requestAnimationFrame(tick);
@@ -1235,7 +1261,7 @@
     cover.hidden=false;coverInert(true);paintFold(1);
     let started=false;
     const begin=()=>{if(!started&&!cover.hidden){started=true;moveFold(0);}};
-    if(loaded&&map) {
+    if(loaded&&map&&state.chapter!==findingsChapter) {
       renderCoverFromMap(begin);
       window.setTimeout(begin,220);
     } else {drawCover();begin();}
@@ -1254,13 +1280,13 @@
     cancelAnimationFrame(coverResizeFrame);
     coverResizeFrame=requestAnimationFrame(()=>{
       paintFold(foldPosition);
-      if(map&&loaded){map.resize();renderCoverFromMap();}
+      if(map&&loaded&&state.chapter!==findingsChapter){map.resize();renderCoverFromMap();}
       else drawCoverPreview();
     });
   });
 
   function transitionMap(change) {
-    if (!loaded || !$('#atlas-cover').hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!loaded || state.chapter===findingsChapter || !$('#atlas-cover').hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       change();
       return;
     }
@@ -1295,6 +1321,11 @@
   $('#cover-open').addEventListener('click',unfold);
   $('#fold-button').addEventListener('click',unfold);
   $('#fold-map').addEventListener('click',foldToCover);
+  skipLink.addEventListener('click',event=>{
+    if (state.chapter!==findingsChapter) return;
+    event.preventDefault();
+    $('#findings-title').focus();
+  });
   $('#study-area').addEventListener('click',()=>{
     state.area=!state.area;
     if(state.area) state.view='city';
@@ -1335,11 +1366,11 @@
     mapTools.querySelector('summary').focus();
   });
   window.addEventListener('hashchange',()=>{
-    const m=location.hash.match(/^#chapter-([1-6])$/);
-    if(m && Number(m[1])-1!==state.chapter) flipChapter(Number(m[1])-1);
-    if(m&&!$('#atlas-cover').hidden) unfold();
+    const chapter=chapterFromHash();
+    if(chapter!==null && chapter!==state.chapter) flipChapter(chapter);
+    if(chapter!==null&&!$('#atlas-cover').hidden) unfold();
   });
-  goToChapter(state.chapter,{changeHash:!!initial});
-  if(!initial) showCover();
-  makeMap();
+  goToChapter(state.chapter,{changeHash:initial!==null});
+  if(initial===null) showCover();
+  if(state.chapter!==findingsChapter) makeMap();
 })();

@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="theme-color" content="#f1f2f0" />
-<meta name="description" content="A six-chapter interactive atlas of renter cost burden, transit service and recorded transit-oriented housing applications in the City of Los Angeles." />
+<meta name="description" content="A seven-chapter interactive atlas of renter cost burden, transit service and recorded transit-oriented housing applications in the City of Los Angeles." />
 <title>LA Transit Atlas</title>
 <link rel="icon" href="data:," />
 <link rel="stylesheet" href="vendor/maplibre-gl.css" />
-<link rel="stylesheet" href="atlas.css?v=atlas-nav" />
+<link rel="stylesheet" href="atlas.css?v=chapter-7" />
 <link rel="stylesheet" href="plate-service.css?v=print-plates-mobile" />
 <link rel="stylesheet" href="plate-toc.css" />
 <script defer src="vendor/maplibre-gl.js"></script>
@@ -18,7 +18,7 @@
 <script defer src="chapters.js?v=severe-first"></script>
 <script defer src="plate-service.js"></script>
 <script defer src="plate-toc.js"></script>
-<script defer src="atlas.js?v=severe-first"></script>
+<script defer src="atlas.js?v=chapter-7"></script>
 </head>
 <body>
 <section id="atlas-cover" class="atlas-cover" aria-label="Folded map cover" hidden>
@@ -40,7 +40,7 @@
     </div>
   </div>
 </section>
-<a class="skip-link" href="#map">Skip to the map</a>
+<a class="skip-link" id="skip-to-content" href="#map">Skip to the map</a>
 <header class="masthead">
   <div class="mast-actions">
     <button type="button" class="control" id="study-area" aria-pressed="false"><span class="outline-key" aria-hidden="true"></span>Study area</button>
@@ -59,7 +59,7 @@
   </div>
 </header>
 <main id="experience" class="experience">
-  <section class="map-panel" aria-label="Interactive map">
+  <section class="map-panel" id="map-panel" aria-label="Interactive map">
     <div id="map" tabindex="0" aria-label="Map of Los Angeles. Use the view buttons or select a tract or application."></div>
     <canvas id="map-fade" aria-hidden="true"></canvas>
     <span class="map-north" role="img" aria-label="North is up">N</span>
@@ -78,15 +78,27 @@
     <section class="legend" id="legend" aria-label="Map legend"></section>
     <div id="map-state" class="map-state" role="status">Loading the study map…</div>
   </section>
+  <section class="findings-panel" id="findings-panel" aria-labelledby="findings-title" hidden>
+    <article class="findings">
+      <h1 id="findings-title" tabindex="-1">Findings</h1>
+      <p class="findings-lead"><strong>My main finding is that transit equity depends on where people can afford to live and whether they can get around at the times they need to travel.</strong> The atlas shows where those two conditions come apart.</p>
+      <ul class="findings-points">
+        <li><strong>Housing pressure and rail access.</strong> Of the 90 tracts with both high rent burden and a high share of renters without a vehicle, 65 fell below the rail coverage threshold.</li>
+        <li><strong>Bus access changes by time of day.</strong> Among the 235 high-burden tracts below the rail threshold, frequent scheduled buses covered at least half the area in 104 tracts on Friday at midday, 16 on Friday evening, and 7 on Saturday evening.</li>
+        <li><strong>Housing filings tell us where to look closer.</strong> Even neighboring tracts with similar rent burden and rail coverage had different filing counts. The boundary examples show how a nearby project can fall outside the area used to count it.</li>
+      </ul>
+    </article>
+  </section>
 </main>
 <aside class="tour-footer" aria-label="Atlas navigation">
-  <nav id="chapters" class="chapters" aria-label="Six atlas chapters">
+  <nav id="chapters" class="chapters" aria-label="Seven atlas chapters">
     <button type="button" data-chapter="0" aria-current="step"><span>01</span><span class="chapter-label">Severe rent burden</span></button>
     <button type="button" data-chapter="1"><span>02</span><span class="chapter-label">Near rail</span></button>
     <button type="button" data-chapter="2"><span>03</span><span class="chapter-label">TOC filings</span></button>
     <button type="button" data-chapter="3"><span>04</span><span class="chapter-label">TOC activity</span></button>
     <button type="button" data-chapter="4"><span>05</span><span class="chapter-label">Service hours</span></button>
     <button type="button" data-chapter="5"><span>06</span><span class="chapter-label">Two tracts</span></button>
+    <button type="button" data-chapter="6"><span>07</span><span class="chapter-label">Findings</span></button>
   </nav>
 </aside>
 <dialog id="reading-dialog" aria-labelledby="dialog-title">

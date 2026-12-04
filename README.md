@@ -1,6 +1,6 @@
 # LA Transit Atlas
 
-An interactive six-chapter map of housing costs, transit service, and recorded transit-oriented housing applications in Los Angeles.
+An interactive atlas of housing costs, transit service, and recorded transit-oriented housing applications in Los Angeles, with six maps and a findings chapter.
 
 [Open LA Transit Atlas](https://jzhang2468.github.io/la-transit-atlas-interactive/)
 
