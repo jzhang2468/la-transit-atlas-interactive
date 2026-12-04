@@ -2,7 +2,7 @@ WHO CAN AFFORD TO LIVE NEAR TRANSIT?
 Interactive narrative atlas of the City of Los Angeles
 
 Method and code
-- This project extends the author’s six-figure atlas plan, three QGIS map exports, the archive “610 LA Transit Housing and Mobility”, and the author's Assignment 4 map. MapLibre GL JS is vendored with its license in vendor/. The map UI, chapter navigation, accessible controls and canvas fold cover are original to this implementation. Codex assisted with JavaScript/CSS development, data processing and verification.
+- This project extends the author’s six-figure atlas plan, three QGIS map exports, the archive “610 LA Transit Housing and Mobility”, and the author's Assignment 4 map. MapLibre GL JS is vendored with its license in vendor/. The map UI, six-chapter state machine, accessible controls and canvas fold cover are original to this implementation. Codex assisted with JavaScript/CSS development, data processing and verification.
 - Prior project: https://jzhang2468.github.io/la-transit-atlas/
 - Assignment brief: https://designpractices.org/assignments/04-representation/
 - Interaction references: Window Seat’s guided-tour concept (https://nyc-foodmap.vercel.app/#/tour) and Adi’s click-to-unfold Fabric Fold Map Component (https://vibrant.design/feed/8nr9of5-fabric-fold-map-component). The atlas opens and refolds the current Los Angeles map, preserving the current chapter and viewpoint. Its map graphics come from the project’s geographic data and its own basemap. Reference assets are outside this source bundle.
