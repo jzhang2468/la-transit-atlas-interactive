@@ -8,7 +8,7 @@ window.ATLAS_CHAPTERS = [
     metrics: [['90', 'tracts high on both measures'], ['65', 'also below the rail coverage threshold'], ['94', 'tracts with a severe burden rate of at least 50%']],
     mapTitle: 'Rent Burden and Vehicle Availability',
     mapSubtitle: 'Among 1,099 tracts with both estimates, 90 rank in the top quarter for both rent burden and zero-vehicle share. Of those 90, 65 fall below the rail proximity threshold.',
-    layers: [['joint', 'Overlap'], ['burden', 'Rent burden'], ['severe', 'Severe burden'], ['vehicle', 'No vehicle']],
+    layers: [['severe', 'Severe burden'], ['joint', 'Overlap'], ['burden', 'Rent burden'], ['vehicle', 'No vehicle']],
     views: ['city', 'valley', 'central'],
     note: 'Rent burden starts at 30% of income. Severe burden starts at 50%. Both rates use cash-rent households with a computable rent-to-income ratio. Zero-vehicle share uses all renter households. In 94 of the 1,099 tracts, at least half of households in the rent-burden denominator face severe burden.'
   },

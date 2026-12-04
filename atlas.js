@@ -35,7 +35,7 @@
     east:{label:'2361.01',center:[-118.33961,34.01473],zoom:14.35},
     ...tocPrint?.views
   };
-  const defaults = ['joint','all','all','all','fri_mid','tiers'];
+  const defaults = ['severe','all','all','all','fri_mid','tiers'];
   const col = {
     canvas:'#e2e1e4', ground:'#f1f2f0', parks:'#e2e7de', water:'#e2e1e4',
     highNear:'#e62948', highFar:'#ecc4ca', lowerNear:'#878d90', lowerFar:'#e7e8e8',
@@ -1128,8 +1128,10 @@
     paint(context('land'),'#f1f2f0',null);
     paint(context('park'),'#e2e7de',null);
     paint(context('water'),'#e2e1e4',null);
-    const colors={both:col.both,burden:col.burden,vehicle:col.vehicle,neither:col.neither};
-    paint(d.tracts.features,f=>colors[f.properties.bivClass]||'#e8e8e5','#ffffffaa',.65);
+    paint(d.tracts.features,f=>{
+      const severe=f.properties.severe;
+      return maybeNumber(severe)?col.severeRamp[severeBreaks.filter(stop=>severe>=stop).length]:col.missing;
+    },'#ffffffaa',.65);
     paint(context('road'),null,'#a9a7a666',.65);
     paint(context('highway'),null,'#b4aaa8bb',1);
     paint(d.boundary.features,null,'#7e787a',1);
@@ -1282,7 +1284,10 @@
   }
 
   function flipChapter(i) {
-    if (i===state.chapter) return;
+    if (i===state.chapter) {
+      if (i===0) setMode(defaults[i]);
+      return;
+    }
     $('.map-tools').open=false;
     transitionMap(()=>goToChapter(i));
   }
