@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#f1f2f0" />
+<meta name="description" content="A six-chapter interactive atlas of renter cost burden, transit service and recorded transit-oriented housing applications in the City of Los Angeles." />
+<title>LA Transit Atlas</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="vendor/maplibre-gl.css" />
+<link rel="stylesheet" href="atlas.css?v=atlas-nav" />
+<link rel="stylesheet" href="plate-service.css?v=print-plates-mobile" />
+<link rel="stylesheet" href="plate-toc.css" />
+<script defer src="vendor/maplibre-gl.js"></script>
+<script defer src="data/atlas-data.js?v=print-plates"></script>
+<script defer src="data/service-plate.js"></script>
+<script defer src="data/toc-plate.js"></script>
+<script defer src="chapters.js?v=atlas-nav"></script>
+<script defer src="plate-service.js"></script>
+<script defer src="plate-toc.js"></script>
+<script defer src="atlas.js?v=atlas-nav"></script>
+</head>
+<body>
+<section id="atlas-cover" class="atlas-cover" aria-label="Folded map cover" hidden>
+  <div class="cover-content">
+    <div class="fold-display">
+      <button id="fold-button" class="fold-button" type="button" aria-label="Unfold the map" aria-controls="experience">
+        <span class="fold-sheets" aria-hidden="true">
+          <span class="fold-leaf leaf-a"><canvas width="256" height="690"></canvas></span>
+          <span class="fold-leaf leaf-b"><canvas width="256" height="690"></canvas></span>
+          <span class="fold-leaf leaf-c"><canvas width="256" height="690"></canvas></span>
+          <span class="fold-leaf leaf-d"><canvas width="256" height="690"></canvas></span>
+        </span>
+      </button>
+    </div>
+    <div class="cover-copy">
+      <h1>LA Transit Atlas</h1>
+      <p class="cover-kicker">Who can afford to live near transit?</p>
+      <button id="cover-open" class="cover-open" type="button" aria-controls="experience">Unfold the map</button>
+    </div>
+  </div>
+</section>
+<a class="skip-link" href="#map">Skip to the map</a>
+<header class="masthead">
+  <div class="mast-actions">
+    <button type="button" class="control" id="study-area" aria-pressed="false"><span class="outline-key" aria-hidden="true"></span>Study area</button>
+    <details class="map-tools disclosure">
+      <summary class="control" id="open-layers"><span class="layer-key" aria-hidden="true"></span>Layers</summary>
+      <div class="tool-card panel">
+        <div id="story-options"></div>
+        <div class="view-section">
+          <h2>View</h2>
+          <div class="map-views" id="map-views" role="group" aria-label="Map viewpoints"></div>
+        </div>
+        <button type="button" class="text-action" id="open-methods">Data &amp; methods</button>
+      </div>
+    </details>
+    <button class="control fold-control" type="button" id="fold-map" aria-controls="atlas-cover"><span class="fold-glyph" aria-hidden="true"></span>Fold</button>
+  </div>
+</header>
+<main id="experience" class="experience">
+  <section class="map-panel" aria-label="Interactive map">
+    <div id="map" tabindex="0" aria-label="Map of Los Angeles. Use the view buttons or select a tract or application."></div>
+    <canvas id="map-fade" aria-hidden="true"></canvas>
+    <span class="map-north" role="img" aria-label="North is up">N</span>
+    <div class="map-caption" aria-live="polite">
+      <h1 id="story-title" tabindex="-1">Rent burden × no vehicle</h1>
+      <p id="map-date">ACS 2019–2023</p>
+      <button type="button" class="plate-action" id="plate-action" hidden></button>
+    </div>
+    <aside id="housing-inset" class="housing-inset" aria-label="Severe rent burden inset" hidden>
+      <button type="button" id="open-severe" aria-label="Explore the severe rent burden map">
+        <span>Severe rent burden</span>
+        <img src="plates/housing/severe-inset.png" width="460" height="636" alt="Los Angeles census tracts shaded by severe rent burden" loading="lazy" />
+      </button>
+      <p>In 94 tracts, at least half of cash-rent households with a computable ratio pay 50% or more of their income in rent.</p>
+    </aside>
+    <section class="legend" id="legend" aria-label="Map legend"></section>
+    <div id="map-state" class="map-state" role="status">Loading the study map…</div>
+  </section>
+</main>
+<aside class="tour-footer" aria-label="Atlas navigation">
+  <nav id="chapters" class="chapters" aria-label="Six atlas chapters">
+    <button type="button" data-chapter="0" aria-current="step"><span>01</span><span class="chapter-label">Rent burden</span></button>
+    <button type="button" data-chapter="1"><span>02</span><span class="chapter-label">Near rail</span></button>
+    <button type="button" data-chapter="2"><span>03</span><span class="chapter-label">TOC filings</span></button>
+    <button type="button" data-chapter="3"><span>04</span><span class="chapter-label">TOC activity</span></button>
+    <button type="button" data-chapter="4"><span>05</span><span class="chapter-label">Service hours</span></button>
+    <button type="button" data-chapter="5"><span>06</span><span class="chapter-label">Two tracts</span></button>
+  </nav>
+</aside>
+<dialog id="reading-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title"></h2><form method="dialog"><button type="submit" aria-label="Close">Close</button></form></div>
+  <div id="dialog-body" class="dialog-body"></div>
+</dialog>
+<noscript><p class="no-script">This atlas uses JavaScript to display interactive maps and switch chapters.</p></noscript>
+</body>
+</html>
